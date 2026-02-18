@@ -1,0 +1,14 @@
+[
+	{
+		"source_container": "tutorial013-source",
+		"source_file_name": "file1.txt",
+		"sink_container": "tutorial013-sink",
+		"sink_file_name": "file1_copy.txt"
+	},
+	{
+		"source_container": "tutorial013-source",
+		"source_file_name": "file2.txt",
+		"sink_container": "tutorial013-sink",
+		"sink_file_name": "file2_copy.txt"
+	}
+]

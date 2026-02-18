@@ -1,0 +1,20 @@
+[
+	{
+		"src_file": "person_1.json",
+		"dst_table": "person",
+		"write_mode": "append",
+		"schema": {"fields":[{"metadata":{},"name":"age","nullable":true,"type":"long"},{"metadata":{},"name":"gender","nullable":true,"type":"string"},{"metadata":{},"name":"id","nullable":true,"type":"long"},{"metadata":{},"name":"name","nullable":true,"type":"string"}],"type":"struct"}
+	},
+	{
+		"src_file": "person_2.json",
+		"dst_table": "person",
+		"write_mode": "append",
+		"schema": {"fields":[{"metadata":{},"name":"age","nullable":true,"type":"long"},{"metadata":{},"name":"gender","nullable":true,"type":"string"},{"metadata":{},"name":"id","nullable":true,"type":"long"},{"metadata":{},"name":"name","nullable":true,"type":"string"}],"type":"struct"}
+	},
+	{
+		"src_file": "person_3.json",
+		"dst_table": "person",
+		"write_mode": "append",
+		"schema": {"fields":[{"metadata":{},"name":"age","nullable":true,"type":"long"},{"metadata":{},"name":"gender","nullable":true,"type":"string"},{"metadata":{},"name":"id","nullable":true,"type":"long"},{"metadata":{},"name":"name","nullable":true,"type":"string"}],"type":"struct"}
+	}
+]

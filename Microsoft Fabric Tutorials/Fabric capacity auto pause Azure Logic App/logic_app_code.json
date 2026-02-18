@@ -1,0 +1,119 @@
+{
+    "definition": {
+        "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+        "actions": {
+            "Condition": {
+                "actions": {
+                    "HTTP_POST_Pause_Fabric_Capacity": {
+                        "inputs": {
+                            "authentication": {
+                                "audience": "https://management.azure.com",
+                                "type": "ManagedServiceIdentity"
+                            },
+                            "method": "POST",
+                            "uri": "https://management.azure.com/subscriptions/ce751bf0-d15a-40c3-9f9d-3831c2838e98/resourceGroups/ap-fabric-rg-dev/providers/Microsoft.Fabric/capacities/apfabricfcdev/suspend?api-version=2022-07-01-preview"
+                        },
+                        "runtimeConfiguration": {
+                            "contentTransfer": {
+                                "transferMode": "Chunked"
+                            }
+                        },
+                        "type": "Http"
+                    }
+                },
+                "else": {
+                    "actions": {
+                        "not_active": {
+                            "inputs": {
+                                "interval": {
+                                    "count": 1,
+                                    "unit": "Second"
+                                }
+                            },
+                            "type": "Wait"
+                        }
+                    }
+                },
+                "expression": {
+                    "and": [
+                        {
+                            "equals": [
+                                "@body('HTTP_GET_Fabric_Capacity_Status').properties.state",
+                                "Active"
+                            ]
+                        }
+                    ]
+                },
+                "runAfter": {
+                    "HTTP_GET_Fabric_Capacity_Status": [
+                        "Succeeded"
+                    ]
+                },
+                "type": "If"
+            },
+            "HTTP_GET_Fabric_Capacity_Status": {
+                "inputs": {
+                    "authentication": {
+                        "audience": "https://management.azure.com",
+                        "type": "ManagedServiceIdentity"
+                    },
+                    "method": "GET",
+                    "uri": "https://management.azure.com/subscriptions/ce751bf0-d15a-40c3-9f9d-3831c2838e98/resourceGroups/ap-fabric-rg-dev/providers/Microsoft.Fabric/capacities/apfabricfcdev?api-version=2022-07-01-preview"
+                },
+                "runAfter": {},
+                "runtimeConfiguration": {
+                    "contentTransfer": {
+                        "transferMode": "Chunked"
+                    }
+                },
+                "type": "Http"
+            }
+        },
+        "contentVersion": "1.0.0.0",
+        "outputs": {},
+        "parameters": {
+            "$connections": {
+                "defaultValue": {},
+                "type": "Object"
+            }
+        },
+        "triggers": {
+            "Recurrence": {
+                "evaluatedRecurrence": {
+                    "frequency": "Day",
+                    "interval": 1,
+                    "schedule": {
+                        "hours": [
+                            "23"
+                        ],
+                        "minutes": [
+                            30
+                        ]
+                    },
+                    "startTime": "2024-10-17T10:00:00Z",
+                    "timeZone": "FLE Standard Time"
+                },
+                "recurrence": {
+                    "frequency": "Day",
+                    "interval": 1,
+                    "schedule": {
+                        "hours": [
+                            "23"
+                        ],
+                        "minutes": [
+                            30
+                        ]
+                    },
+                    "startTime": "2024-10-17T10:00:00Z",
+                    "timeZone": "FLE Standard Time"
+                },
+                "type": "Recurrence"
+            }
+        }
+    },
+    "parameters": {
+        "$connections": {
+            "value": {}
+        }
+    }
+}

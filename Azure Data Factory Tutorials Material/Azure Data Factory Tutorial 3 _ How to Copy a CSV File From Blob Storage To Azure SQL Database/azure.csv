@@ -1,0 +1,5 @@
+﻿NAME,TYPE,LOCATION
+"atadft-adf-demo","Data factory (V2)","West Europe"
+"atadft-sql-internal-demo","SQL server","West Europe"
+"atadft-sqldb-dw-demo (atadft-sql-internal-demo/atadft-sqldb-dw-demo)","SQL database","West Europe"
+"atadftststagedemo","Storage account","West Europe"

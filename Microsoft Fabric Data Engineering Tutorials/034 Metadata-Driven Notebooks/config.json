@@ -1,0 +1,12 @@
+[
+	{
+		"src_file": "animals_file.csv",
+		"dst_table": "animals",
+		"write_mode": "overwrite"
+	},
+	{
+		"src_file": "movies_file.csv",
+		"dst_table": "movies",
+		"write_mode": "append"
+	}
+]

@@ -1,0 +1,10 @@
+[
+	{
+		"src_file": "animals_file.csv",
+		"dst_table": "animals_table"
+	},
+	{
+		"src_file": "movies_file.csv",
+		"dst_table": "movies_table"
+	}
+]

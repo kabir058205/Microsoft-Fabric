@@ -1,0 +1,58 @@
+[
+	{
+		"source_folder": "fabric_de_series_022/source",
+		"source_file_name": "movies.csv",
+		"destination_table_schema": "fabric_de_series_022",
+		"destination_table_name": "movies",
+		"mapping": {
+			"type": "TabularTranslator",
+			"mappings": [
+				{
+					"source": {
+						"name": "FILM",
+						"type": "String",
+						"physicalType": "String"
+					},
+					"sink": {
+						"name": "MOVIE",
+						"physicalType": "string"
+					}
+				},
+				{
+					"source": {
+						"name": "YEAR",
+						"type": "String",
+						"physicalType": "String"
+					},
+					"sink": {
+						"name": "YEAR",
+						"physicalType": "integer"
+					}
+				},
+				{
+					"source": {
+						"name": "RATING",
+						"type": "String",
+						"physicalType": "String"
+					},
+					"sink": {
+						"name": "RATING",
+						"physicalType": "float"
+					}
+				}
+			],
+			"typeConversion": true,
+			"typeConversionSettings": {
+				"allowDataTruncation": true,
+				"treatBooleanAsNumber": false
+			}
+		}
+	},
+	{
+		"source_folder": "fabric_de_series_022/source",
+		"source_file_name": "animals.csv",
+		"destination_table_schema": "fabric_de_series_022",
+		"destination_table_name": "animals",
+		"mapping": {"type":"TabularTranslator","mappings":[{"source":{"name":"NAME","type":"String","physicalType":"String"},"sink":{"name":"NAME","physicalType":"string"}},{"source":{"name":"GROUP","type":"String","physicalType":"String"},"sink":{"name":"GROUP","physicalType":"string"}}],"typeConversion":true,"typeConversionSettings":{"allowDataTruncation":true,"treatBooleanAsNumber":false}}
+	}
+]

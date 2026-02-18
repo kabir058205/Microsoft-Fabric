@@ -1,0 +1,14 @@
+[
+	{
+		"source_folder": "fabric_de_series_021/source",
+		"source_file_name": "file1.txt",
+		"destination_folder": "fabric_de_series_021/destination",
+		"destination_file_name": "file1.txt"
+	},
+	{
+		"source_folder": "fabric_de_series_021/source",
+		"source_file_name": "file2.txt",
+		"destination_folder": "fabric_de_series_021/destination",
+		"destination_file_name": "file2.txt"
+	}
+]

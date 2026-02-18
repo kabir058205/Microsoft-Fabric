@@ -1,0 +1,3 @@
+src_file,dst_table
+"file1.csv","table1"
+"file2.csv","table2"
